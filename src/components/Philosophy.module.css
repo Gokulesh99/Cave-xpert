@@ -1,0 +1,90 @@
+.philosophy {
+  background: var(--cream);
+  padding: var(--section-pad);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: var(--section-pad);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.h2Bold {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 62px);
+  font-weight: 700;
+  color: #111;
+  line-height: 1.1;
+  display: block;
+}
+
+.h2Italic {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 62px);
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(0,0,0,0.38);
+  line-height: 1.1;
+  display: block;
+}
+
+/* ── Pillars ── */
+.pillars {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.pillar {
+  padding: 44px 0;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.pillar:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.pillarNum {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.06);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pillarDash {
+  width: 30px;
+  height: 2px;
+  background: #111;
+  margin-bottom: 18px;
+}
+
+.pillarTitle {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 14px;
+}
+
+.pillarBody {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(0,0,0,0.58);
+  max-width: 520px;
+}

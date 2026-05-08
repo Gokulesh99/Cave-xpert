@@ -1,0 +1,142 @@
+.platforms {
+  background: var(--black-2);
+  padding: var(--section-pad);
+  padding-bottom: 0;
+}
+
+.header {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.h2Bold {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.05;
+  display: block;
+}
+
+.h2Italic {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.05;
+  display: block;
+}
+
+/* ── Cards ── */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, 5vw, 64px) clamp(28px, 6vw, 80px);
+  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+
+.card:hover { transform: translateX(10px); }
+
+/* Decorative symbol */
+.symbol {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  font-size: clamp(140px, 18vw, 220px);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.card:hover .symbol {
+  transform: translateY(-55%) scale(1.08);
+  opacity: 0.85;
+}
+
+.cardInner { position: relative; z-index: 1; }
+
+/* Tags */
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.45);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 5px 14px;
+}
+
+.badge {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--black);
+  background: var(--gold);
+  padding: 5px 12px;
+}
+
+/* Title */
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+
+/* Description */
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.5);
+  max-width: 400px;
+  margin-bottom: 28px;
+}
+
+/* CTA */
+.cardCta {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.38);
+  transition: color var(--transition-base);
+}
+
+.card:hover .cardCta { color: var(--gold); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .symbol { display: none; }
+}
