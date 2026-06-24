@@ -21,7 +21,7 @@ const PLATFORMS = [
     title: 'CheriPic',
     desc: 'A new era of intentional relationships powered by AI. Verified members. Real matches. Built for lasting connection.',
     cta: 'JOIN CHERIPIC',
-    href: 'https://cheripic.net/',
+    href: 'https://cheripic.com/',
     bg: 'linear-gradient(135deg, #0d0d1e 0%, #1a0d2a 100%)',
     symbol: '○',
     symbolColor: 'rgba(160, 80, 220, 0.15)',

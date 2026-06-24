@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const PLATFORM_LINKS = [
   { label: 'ARK XPERT', href: 'https://www.arkxpert.com' },
-  { label: 'CHERIPIC', href: 'https://cheripic.net/' },
+  { label: 'CHERIPIC', href: 'https://cheripic.com/' },
   { label: 'ARK AUDIO', href: 'https://arkaudio.app' },
 ];
 
