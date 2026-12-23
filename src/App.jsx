@@ -11,10 +11,12 @@ import Platforms from './components/Platforms';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import AdPopup from './components/AdPopup';
 
 function Home() {
   return (
     <>
+      <AdPopup />
       <Hero />
       <Stats />
       <Story />
