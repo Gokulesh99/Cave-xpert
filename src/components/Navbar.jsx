@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import styles from './Navbar.module.css';
+import { comingSoonClick } from './ComingSoonPopup';
 
 const NAV_LINKS = [
   { label: 'ARK XPERT', href: '#platforms' },
   { label: 'CHERIPIC', href: '#cheripic' },
-  { label: 'ARK AUDIO', href: '#ark-audio' },
+  { label: 'ARK AUDIO', href: '#ark-audio', comingSoon: { name: 'Ark Audio', symbol: '♪' } },
   { label: 'THE STORY', href: '#story' },
 ];
 
@@ -31,9 +32,15 @@ export default function Navbar() {
 
       {/* Desktop links */}
       <ul className={styles.links}>
-        {NAV_LINKS.map(({ label, href }) => (
+        {NAV_LINKS.map(({ label, href, comingSoon }) => (
           <li key={label}>
-            <a href={href} className={styles.link}>{label}</a>
+            <a
+              href={href}
+              className={styles.link}
+              onClick={comingSoon ? comingSoonClick(comingSoon) : undefined}
+            >
+              {label}
+            </a>
           </li>
         ))}
       </ul>
@@ -54,12 +61,15 @@ export default function Navbar() {
       {/* Mobile drawer */}
       {menuOpen && (
         <div className={styles.drawer}>
-          {NAV_LINKS.map(({ label, href }) => (
+          {NAV_LINKS.map(({ label, href, comingSoon }) => (
             <a
               key={label}
               href={href}
               className={styles.drawerLink}
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => {
+                setMenuOpen(false);
+                if (comingSoon) comingSoonClick(comingSoon)(e);
+              }}
             >
               {label}
             </a>

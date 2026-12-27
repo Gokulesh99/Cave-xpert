@@ -36,7 +36,7 @@ export default function Hero() {
         </p>
 
         <div className={styles.actions}>
-          <a href="#cta" className={styles.btnPrimary}>JOIN CHERIPIC →</a>
+          <a href="https://cheripic.com/" className={styles.btnPrimary}>JOIN CHERIPIC →</a>
           <a href="#platforms" className={styles.btnSecondary}>EXPLORE ARK XPERT →</a>
         </div>
 

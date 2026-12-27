@@ -1,10 +1,11 @@
 import styles from './Footer.module.css';
 import { Link } from 'react-router-dom';
+import { comingSoonClick } from './ComingSoonPopup';
 
 const PLATFORM_LINKS = [
   { label: 'ARK XPERT', href: 'https://www.arkxpert.com' },
   { label: 'CHERIPIC', href: 'https://cheripic.com/' },
-  { label: 'ARK AUDIO', href: 'https://arkaudio.app' },
+  { label: 'ARK AUDIO', href: 'https://arkaudio.app', comingSoon: { name: 'Ark Audio', symbol: '♪' } },
 ];
 
 const SOCIAL_LINKS = [
@@ -34,8 +35,15 @@ export default function Footer() {
         <nav className={styles.linksGrid} aria-label="Footer navigation">
           <div className={styles.linkGroup}>
             <p className={styles.groupLabel}>PLATFORMS</p>
-            {PLATFORM_LINKS.map(({ label, href }) => (
-              <a key={label} href={href} className={styles.link}>{label}</a>
+            {PLATFORM_LINKS.map(({ label, href, comingSoon }) => (
+              <a
+                key={label}
+                href={href}
+                className={styles.link}
+                onClick={comingSoon ? comingSoonClick(comingSoon) : undefined}
+              >
+                {label}
+              </a>
             ))}
           </div>
 

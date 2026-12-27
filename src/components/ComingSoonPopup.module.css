@@ -1,0 +1,82 @@
+.dialog {
+  max-width: 480px;
+  background: linear-gradient(160deg, #141414 0%, #0a0a0a 100%);
+}
+
+.body {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 8vw, 60px) clamp(24px, 6vw, 48px) clamp(36px, 6vw, 48px);
+  text-align: center;
+}
+
+.symbol {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  font-size: 160px;
+  line-height: 1;
+  color: rgba(201, 169, 110, 0.08);
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.heading {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.heading em {
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.divider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  margin: 22px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.message {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--white-60);
+  margin-bottom: 30px;
+}
+
+.button {
+  position: relative;
+  display: inline-block;
+  padding: 13px 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 169, 110, 0.35);
+  outline: none;
+}

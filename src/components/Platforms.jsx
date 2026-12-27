@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import { comingSoonClick } from './ComingSoonPopup';
 import styles from './Platforms.module.css';
 
 const PLATFORMS = [
@@ -34,6 +35,7 @@ const PLATFORMS = [
     desc: 'Powerful teachings brought to life through immersive audio. Carry truth with you everywhere. Grow while you move.',
     cta: 'LISTEN NOW',
     href: 'https://arkaudio.app',
+    comingSoon: true,
     bg: 'linear-gradient(135deg, #0a0a0a 0%, #131313 100%)',
     symbol: '♪',
     symbolColor: 'rgba(201, 169, 110, 0.1)',
@@ -58,11 +60,12 @@ export default function Platforms() {
       </div>
 
       <div className={styles.cards}>
-        {PLATFORMS.map(({ id, tag, badge, title, desc, cta, href, bg, symbol, symbolColor }, i) => (
+        {PLATFORMS.map(({ id, tag, badge, title, desc, cta, href, comingSoon, bg, symbol, symbolColor }, i) => (
           <Reveal key={id} delay={i * 0.12}>
             <a
               href={href}
               id={id}
+              onClick={comingSoon ? comingSoonClick({ name: title, symbol }) : undefined}
               className={styles.card}
               style={{ background: bg }}
             >

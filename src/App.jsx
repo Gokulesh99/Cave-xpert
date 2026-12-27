@@ -12,6 +12,7 @@ import CTA from './components/CTA';
 import Footer from './components/Footer';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import AdPopup from './components/AdPopup';
+import ComingSoonPopup from './components/ComingSoonPopup';
 
 function Home() {
   return (
@@ -45,6 +46,8 @@ export default function App() {
       </main>
 
       {!hideLayout && <Footer />}
+
+      <ComingSoonPopup />
     </>
   );
 }

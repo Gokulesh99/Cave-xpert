@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import Modal from './Modal';
 import styles from './AdPopup.module.css';
 
 /* ── Ad configuration — edit these to change the advertisement ── */
@@ -30,7 +31,7 @@ function setLastShown(time) {
 
 export default function AdPopup() {
   const [open, setOpen] = useState(false);
-  const closeBtnRef = useRef(null);
+  const close = useCallback(() => setOpen(false), []);
 
   // On page load only: show the ad if the cooldown since the last display has passed.
   // No repeating timer — an open page never re-shows the ad on its own.
@@ -47,69 +48,34 @@ export default function AdPopup() {
     return () => clearTimeout(timer);
   }, []);
 
-  // While open: lock page scroll, focus close button, close on Esc
-  useEffect(() => {
-    if (!open) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
-
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
-
-  if (!open) return null;
-
   return (
-    <div className={styles.overlay} onClick={() => setOpen(false)}>
-      <div
-        className={styles.dialog}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Relationship Intelligence — available on Amazon"
-        onClick={(e) => e.stopPropagation()}
+    <Modal
+      open={open}
+      onClose={close}
+      ariaLabel="Relationship Intelligence — available on Amazon"
+    >
+      <a
+        href={AD_CONFIG.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.imageLink}
       >
-        <button
-          ref={closeBtnRef}
-          type="button"
-          className={styles.close}
-          onClick={() => setOpen(false)}
-          aria-label="Close advertisement"
-        >
-          ×
-        </button>
+        <img src={AD_CONFIG.image} alt={AD_CONFIG.alt} className={styles.image} />
+      </a>
 
+      <div className={styles.footer}>
         <a
           href={AD_CONFIG.link}
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.imageLink}
+          className={styles.cta}
         >
-          <img src={AD_CONFIG.image} alt={AD_CONFIG.alt} className={styles.image} />
+          {AD_CONFIG.buttonText}
         </a>
-
-        <div className={styles.footer}>
-          <a
-            href={AD_CONFIG.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.cta}
-          >
-            {AD_CONFIG.buttonText}
-          </a>
-          <button type="button" className={styles.dismiss} onClick={() => setOpen(false)}>
-            Maybe later
-          </button>
-        </div>
+        <button type="button" className={styles.dismiss} onClick={close}>
+          Maybe later
+        </button>
       </div>
-    </div>
+    </Modal>
   );
 }
