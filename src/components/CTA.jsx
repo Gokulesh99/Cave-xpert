@@ -32,7 +32,7 @@ export default function CTA() {
         <Reveal delay={0.34}>
           <div className={styles.actions}>
             <a href="https://cheripic.com/" className={styles.btnPrimary}>JOIN CHERIPIC →</a>
-            <a href="#" className={styles.btnSecondary}>FOLLOW @CAVEXPERT →</a>
+            <a href="https://www.arkxpert.com/" className={styles.btnSecondary}>FOLLOW @CAVEXPERT →</a>
           </div>
         </Reveal>
       </div>

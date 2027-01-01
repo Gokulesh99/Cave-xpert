@@ -63,7 +63,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <span>© 2026 Cave Xpert Inc. All rights reserved</span>
+        <span>© {new Date().getFullYear()} Cave Xpert Inc. All rights reserved</span>
         <span className={styles.bottomRight}>WIN IN LIFE</span>
       </div>
     </footer>

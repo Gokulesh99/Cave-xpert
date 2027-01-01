@@ -17,11 +17,13 @@ const PLATFORMS = [
   },
   {
     id: 'cheripic',
-    tag: 'AI RELATIONSHIPS',
+    tag: 'RELATIONSHIP ECOSYSTEM',
     badge: null,
     title: 'CheriPic',
-    desc: 'A new era of intentional relationships powered by AI. Verified members. Real matches. Built for lasting connection.',
-    cta: 'JOIN CHERIPIC',
+    subtitle: 'Clarity Before Connection.',
+    highlight: 'Prepare. Connect. Grow Together.',
+    desc: 'A global relationship ecosystem designed to help you prepare for meaningful relationships, connect with verified real people, and grow together with purpose.',
+    cta: 'EXPLORE CHERIPIC',
     href: 'https://cheripic.com/',
     bg: 'linear-gradient(135deg, #0d0d1e 0%, #1a0d2a 100%)',
     symbol: '○',
@@ -60,7 +62,7 @@ export default function Platforms() {
       </div>
 
       <div className={styles.cards}>
-        {PLATFORMS.map(({ id, tag, badge, title, desc, cta, href, comingSoon, bg, symbol, symbolColor }, i) => (
+        {PLATFORMS.map(({ id, tag, badge, title, subtitle, highlight, desc, cta, href, comingSoon, bg, symbol, symbolColor }, i) => (
           <Reveal key={id} delay={i * 0.12}>
             <a
               href={href}
@@ -81,7 +83,9 @@ export default function Platforms() {
                 </div>
 
                 <h3 className={styles.cardTitle}>{title}</h3>
+                {subtitle && <p className={styles.cardSubtitle}>{subtitle}</p>}
                 <p className={styles.cardDesc}>{desc}</p>
+                {highlight && <p className={styles.cardHighlight}>{highlight}</p>}
 
                 <span className={styles.cardCta}>{cta} →</span>
               </div>
